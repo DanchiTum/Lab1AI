@@ -1,0 +1,2 @@
+{"ts":"2026-12-05T13:36:13.699Z","tool":"view","input":{"path":"C:\\Users\\Tumki\\OneDrive\\Документи\\GitHub\\Lab1AI\\package.json"},"result":"ok","session":"de1d7351-4404-4faa-9fc0-553d371d2a16","source":"copilot"}
+{"ts":"2026-12-05T13:36:25.536Z","tool":"powershell","input":{"command":"npm test"},"result":"ok","session":"de1d7351-4404-4faa-9fc0-553d371d2a16","source":"copilot"}

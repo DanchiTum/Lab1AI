@@ -1,0 +1,2 @@
+{"ts":"2026-12-05T13:34:15.083Z","tool":"read","input":{"filePath":"C:\\Users\\Tumki\\OneDrive\\Документи\\GitHub\\Lab1AI\\package.json"},"result":"ok","session":"ses_db99679b1ffefoCyRG5MATQNiN","source":"opencode"}
+{"ts":"2026-12-05T13:34:17.203Z","tool":"bash","input":{"command":"npm test"},"result":"ok","session":"ses_db99679b1ffefoCyRG5MATQNiN","source":"opencode"}
