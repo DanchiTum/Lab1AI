@@ -1,6 +1,10 @@
+import { HealthResponse } from '../../../src/health';
+
 export function GET() {
-  return Response.json({
+  const body = HealthResponse.parse({
     status: 'ok',
     timestamp: new Date().toISOString(),
   });
+
+  return Response.json(body);
 }
