@@ -32,6 +32,9 @@ export default function HomePage() {
       >
         {TASK_HINT}
       </p>
+      <a href="/api/health" style={{ color: 'var(--accent)', fontSize: '1.1rem' }}>
+        Стан сервісу
+      </a>
     </main>
   );
 }
