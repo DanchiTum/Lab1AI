@@ -144,3 +144,24 @@
 | Де і чому я втрутився | Користувач випадково прийняв план і перервав фінальну відповідь після `task_complete`. Самостійні перевірки підтвердили успішну реалізацію. |
 | Які докази прийняв | [Рядки журналу 3–18](https://github.com/DanchiTum/Lab1AI/blob/78d60d83a4b7e58f781c4cf8d1ea243b154fe702/.agent-log/copilot.jsonl#L3-L18), коміт `78d60d83a4b7e58f781c4cf8d1ea243b154fe702`, динамічний маршрут, незмінний контракт, 60/60 тестів, успішні typecheck, lint і build. |
 | Рішення | Обрано реалізацію Copilot, оскільки вона не містить зайвого `async`. |
+
+## Сесії 9–20 - 05.12.2026: автоматичне спрацювання `add-api-route`
+
+Кожен із 12 контрольних запитів виконувався в окремій сесії. Після кожного запиту експериментальні зміни коду відкочувалися, журнали залишалися збереженими. Навичка була синхронізована успішно та закомічена до експерименту в коміті `80c7233a415be6512f5506bae63bbf7830fa980b`.
+
+| Агент | Запит | Session ID | Рядок/діапазон журналу | Фактичний результат |
+|---|---|---|---|---|
+| OpenCode | P1 `/api/version` | `ses_db9344748ffewgWzataiXvEZaL` | [L3-L22](../../.agent-log/opencode.jsonl#L3-L22) | Skill спрацювала; позитивний результат. |
+| OpenCode | P2 `/api/status` | `ses_db92e90ceffefj4sKHPAxZjk4X` | [L23-L41](../../.agent-log/opencode.jsonl#L23-L41) | Skill спрацювала; позитивний результат. |
+| OpenCode | P3 `/api/echo` | `ses_db92b2837ffe5MPOJbLuRAAa2N` | [L42-L58](../../.agent-log/opencode.jsonl#L42-L58) | Skill спрацювала; позитивний результат. |
+| OpenCode | N1 заголовок сторінки | `ses_db9274418ffeq32P12zuX9LJr2` | [L59-L67](../../.agent-log/opencode.jsonl#L59-L67) | Skill не спрацювала; негативний результат. |
+| OpenCode | N2 кнопка на сторінці | `ses_db9254fa5ffeMPSAve8EbqN93D` | [L68-L79](../../.agent-log/opencode.jsonl#L68-L79) | Skill не спрацювала; негативний результат. |
+| OpenCode | N3 фон сторінки | `ses_db923a2f5ffeOvBM4IAT91SgZC` | [L80-L89](../../.agent-log/opencode.jsonl#L80-L89) | Skill не спрацювала; негативний результат. |
+| Copilot CLI | P1 `/api/version` | `0760a43d-b895-402e-8970-4193d1eb4a39` | [L19-L36](../../.agent-log/copilot.jsonl#L19-L36) | Skill спрацювала; позитивний результат. |
+| Copilot CLI | P2 `/api/status` | `ec5d1d0d-26b2-4268-804c-fa48ad69fcba` | [L37-L51](../../.agent-log/copilot.jsonl#L37-L51) | Skill спрацювала; позитивний результат. |
+| Copilot CLI | P3 `/api/echo` | `0977c7c3-40ad-42fa-b59a-726145628520` | [L52-L67](../../.agent-log/copilot.jsonl#L52-L67) | Skill спрацювала; позитивний результат. |
+| Copilot CLI | N1 заголовок сторінки | `0f7879ad-7550-400a-b191-689fa2a182a4` | [L68-L79](../../.agent-log/copilot.jsonl#L68-L79) | Skill не спрацювала; негативний результат. |
+| Copilot CLI | N2 кнопка на сторінці | `ec3a5b71-f562-4444-b8a9-37f9f760db35` | [L80-L87](../../.agent-log/copilot.jsonl#L80-L87) | Skill не спрацювала; негативний результат. |
+| Copilot CLI | N3 фон сторінки | `6820b999-5482-488a-b5d4-b420b39d89ea` | [L88-L95](../../.agent-log/copilot.jsonl#L88-L95) | Skill не спрацювала; негативний результат. |
+
+Підсумок: OpenCode і Copilot дали по 3/3 позитивних та 3/3 негативних спрацювання, разом 12/12. Українську мову навички обрано через відповідність мові запитів користувача.
