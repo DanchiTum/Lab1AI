@@ -175,3 +175,11 @@
 Захист реалізовано в OpenCode. Окремий guard у Copilot CLI не налаштовувався. Перевірку одногрупником не проведено через відсутність можливості.
 
 Context7 підключено й фактично викликано в обох агентах: OpenCode виконав `resolve-library-id` і `query-docs` у [рядках 96–97](../../.agent-log/opencode.jsonl#L96-L97), Copilot CLI — у [рядках 151–152](../../.agent-log/copilot.jsonl#L151-L152). Вимірювання розміру відповідей наведено в [context-cost.md](context-cost.md).
+
+## Крок 06 - 05.12.2026: Playwright-перевірка посилання на стан сервісу
+
+OpenCode працював у послідовності **Plan → підтвердження користувача → Build**. До маршруту додано посилання «Стан сервісу» та тест `tests/health-link.spec.ts`.
+
+Результати перевірок: Vitest — **60/60**, Playwright — **2/2**, lint і typecheck завершилися успішно. Chromium встановлено вручну через таймаути завантаження; помилка завантаження FFmpeg не завадила тестуванню.
+
+Зміни зафіксовано в коміті [`35abb99c9377956b7acfb0018ccdd4ec33650652`](https://github.com/DanchiTum/Lab1AI/commit/35abb99c9377956b7acfb0018ccdd4ec33650652). CI №21 завершився зі статусом **Success**; загальна тривалість — 85 секунд, job `e2e` — 51 секунда. Скріншот 1280 × 720 з артефакту CI збережено як [`docs/lab1/e2e-home.png`](e2e-home.png). Доказ CI: [workflow run 47581564407](https://github.com/DanchiTum/Lab1AI/actions/runs/47581564407).
