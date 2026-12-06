@@ -40,8 +40,19 @@ interface MessagesBlock {
 }
 
 interface MessagesResponse {
-  readonly content: readonly MessagesBlock[];
+  readonly content: unknown;
   readonly usage: MessagesUsage;
+}
+
+function parseMessagesBlocks(content: unknown): readonly MessagesBlock[] {
+  if (!Array.isArray(content)) {
+    throw new Error('Відповідь Messages не містить масив content-блоків');
+  }
+  return content.filter((block): block is MessagesBlock => (
+    block !== null
+    && typeof block === 'object'
+    && typeof (block as { readonly type?: unknown }).type === 'string'
+  ));
 }
 
 function toMessagesParam(message: Message): object {
@@ -92,7 +103,8 @@ export function messagesModel(
       messages: messages.map(toMessagesParam),
     };
     const data = (await postJson(options, body)) as MessagesResponse;
-    const calls: ToolCall[] = data.content
+    const blocks = parseMessagesBlocks(data.content);
+    const calls: ToolCall[] = blocks
       .filter((block) => block.type === 'tool_use')
       .map((block) => ({
         id: block.id ?? '',
@@ -100,7 +112,7 @@ export function messagesModel(
         input: block.input,
         raw: block,
       }));
-    const text = data.content
+    const text = blocks
       .filter((block) => block.type === 'text')
       .map((block) => block.text ?? '')
       .join('');
