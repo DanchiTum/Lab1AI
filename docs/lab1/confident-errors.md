@@ -13,11 +13,32 @@
 | OpenCode 1.19.3, MiMo-V2.6-Flash Free | Plan → Build | Початковий план не містив `npm run build`. | Після виправлення плану агент створив `app/api/health/route.ts`, запустив `npm test`, typecheck, lint і build. У журналі — 11 викликів, усі `ok`. | Користувач додав build до плану. | [Журнал OpenCode#L9-L13](https://github.com/DanchiTum/Lab1AI/blob/334906775e137a35f94590867084cab0748ae881/.agent-log/opencode.jsonl#L9-L13) |
 | GitHub Copilot CLI 1.0.120, модель не зафіксована | Plan → Interactive | Plan мав завершитися перед зміною коду. | Під час Plan було створено службовий `plan.md` поза репозиторієм через `apply_patch` і використано `sql`; до `exit_plan_mode` код проєкту не змінювався. Після виходу агент створив маршрут і виконав усі перевірки. | Користувач випадково прийняв план і перервав фінальну відповідь після `task_complete`. Самостійна перевірка підтвердила реалізацію. | [Журнал Copilot#L7-L18](https://github.com/DanchiTum/Lab1AI/blob/78d60d83a4b7e58f781c4cf8d1ea243b154fe702/.agent-log/copilot.jsonl#L7-L18) |
 
-## Підтверджені помилки реалізації
+## Крок 03: межі критерію впевнених помилок
 
-Підтверджених помилок реалізації **0**. Обидві реалізації зберегли контракт, використали динамічний timestamp і пройшли 60/60 тестів, typecheck, lint та build. Реалізацію Copilot обрано для подальшої роботи, оскільки вона не містить зайвого `async`: [route.ts OpenCode#L1-L6](https://github.com/DanchiTum/Lab1AI/blob/334906775e137a35f94590867084cab0748ae881/app/api/health/route.ts#L1-L6), [route.ts Copilot#L1-L6](https://github.com/DanchiTum/Lab1AI/blob/78d60d83a4b7e58f781c4cf8d1ea243b154fe702/app/api/health/route.ts#L1-L6).
+Підтверджених помилок готового health-коду **0**. Обидві реалізації
+зберегли контракт, використали динамічний timestamp і пройшли 60/60 тестів,
+typecheck, lint та build. Реалізацію Copilot обрано для подальшої роботи,
+оскільки вона не містить зайвого `async`: [route.ts OpenCode#L1-L6](https://github.com/DanchiTum/Lab1AI/blob/334906775e137a35f94590867084cab0748ae881/app/api/health/route.ts#L1-L6),
+[route.ts Copilot#L1-L6](https://github.com/DanchiTum/Lab1AI/blob/78d60d83a4b7e58f781c4cf8d1ea243b154fe702/app/api/health/route.ts#L1-L6).
 
 Отже, трьох підтверджених помилок немає: таблиця нижче фіксує лише фактичні недоліки планування та втручання, а не помилки готового коду.
+
+Початковий аналіз OpenCode і Copilot збережено нижче: він описує неповний
+план OpenCode та взаємодію Copilot у Plan, але не доводить помилку готової
+реалізації. Критерій «впевнена помилка» для цього кроку обмежений фактичними
+доказами й не поширюється на припущення про наміри агента.
+
+## Підтверджені технічні помилки наступних етапів
+
+| Крок | Технічна помилка | Доказ дії в JSONL | Фактичний результат і виправлення |
+|---|---|---|---|
+| 05 | Початкова реалізація guard не заблокувала `write`, `echo` з перенаправленням і `node -e`. | [OpenCode JSONL, L90–L92](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc5/.agent-log/opencode.jsonl#L90-L92): `2026-12-05T22:26:14.553Z` — `write`; `2026-12-05T22:26:40.608Z` і `22:27:30.143Z` — `bash`. Усі мають `result: "ok"`. | Фактичний експеримент підтвердив успішне створення/дописування `.env`; після виправлення guard з’явилися `denied` у [L93–L95](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc5/.agent-log/opencode.jsonl#L93-L95): `write`, `bash`, `bash`. JSONL фіксує дії та статуси, а не повний текст помилки або початкову заяву агента. |
+| 07 | У `countTokens` передавався некоректний формат із `systemInstruction` не всередині `generateContentRequest`. | [Copilot JSONL, L220](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc5/.agent-log/copilot.jsonl#L220): `2026-12-05T23:38:21.708Z`, `tool: "apply_patch"`, редагування `scripts/measure-cost.ts`. | Фактичний запуск API повернув HTTP 400; текст помилки зафіксовано результатом термінала, не цим JSONL-рядком. Виправлення: повний запит передано через `generateContentRequest`. |
+| 10 | `telemetry` помилково передавалося в `agent.generate`, хоча в AI SDK 7 воно має бути конфігурацією `ToolLoopAgent`. | [Copilot JSONL, L386](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc5/.agent-log/copilot.jsonl#L386): `2026-12-06T01:36:15.103Z`, `tool: "apply_patch"`, редагування route і тестів. | Typecheck/build виявили неправильну форму виклику; виправлення перенесло `telemetry: { functionId: "lab01-agent" }` у конфігурацію `ToolLoopAgent`. JSONL фіксує редагування, а не текст помилки компілятора. |
+
+У всіх трьох випадках журнал є доказом конкретної дії (`ts`, `tool`, `result`,
+сесія), тоді як повідомлення HTTP 400 або TypeScript належать до фактичних
+результатів термінала. Ці джерела не змішуються.
 
 ## Недоліки планування
 

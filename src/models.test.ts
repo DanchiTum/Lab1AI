@@ -22,8 +22,9 @@ describe('estimateCost', () => {
   });
 
   it('рахує вхід і вихід за різними тарифами', () => {
-    // cheap = claude-haiku-4-5: 1 / 5. 500 000 вх. = 0.50, 200 000 вих. = 1.00.
-    expect(estimateCost('cheap', 500_000, 200_000)).toBeCloseTo(1.5, 10);
+    // cheap = gemini-3.8-flash promo: 0.75 / 3.75.
+    // 500 000 вх. = 0.375, 200 000 вих. = 0.75 → разом 1.125.
+    expect(estimateCost('cheap', 500_000, 200_000, '2026-12-06')).toBeCloseTo(1.125, 10);
   });
 
   it('повертає нуль для локальної моделі за будь-якого обсягу токенів', () => {
@@ -66,12 +67,15 @@ describe('effectivePrice', () => {
 });
 
 describe('isRetiringBefore', () => {
-  it('для моделі з оголошеною датою: true, якщо дата раніша за задану', () => {
-    // cheap = claude-haiku-4-5, доступність оголошено не раніше 2026-10-15.
-    expect(isRetiringBefore('cheap', '2027-06-20')).toBe(true);
+  it('для cheap без оголошеної дати повертає false', () => {
+    expect(isRetiringBefore('cheap', '2027-06-20')).toBe(false);
   });
 
-  it('для моделі з оголошеною датою: false, якщо задана дата ще ближча', () => {
+  it('зберігає оголошену дату завершення підтримки у каталозі', () => {
+    expect(CATALOG['claude-haiku-4-5-20251001'].retiresNotBefore).toBe('2026-10-15');
+  });
+
+  it('для cheap без оголошеної дати повертає false і для ближчого горизонту', () => {
     expect(isRetiringBefore('cheap', '2026-09-30')).toBe(false);
   });
 
@@ -114,6 +118,8 @@ describe('структура реєстру', () => {
   it('локальні моделі не обіцяють кешування префікса', () => {
     expect(specFor('local').minCachePrefixTokens).toBeUndefined();
     expect(specFor('embed').minCachePrefixTokens).toBeUndefined();
-    expect(specFor('cheap').minCachePrefixTokens).toBe(4096);
+    expect(CATALOG['claude-haiku-4-5-20251001'].minCachePrefixTokens).toBe(4096);
+    expect(specFor('cheap')).toBe(CATALOG['gemini-3.8-flash']);
+    expect(specFor('cheap').minCachePrefixTokens).toBeUndefined();
   });
 });

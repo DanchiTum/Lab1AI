@@ -151,30 +151,30 @@
 
 | Агент | Запит | Session ID | Рядок/діапазон журналу | Фактичний результат |
 |---|---|---|---|---|
-| OpenCode | P1 `/api/version` | `ses_db9344748ffewgWzataiXvEZaL` | [L3-L22](../../.agent-log/opencode.jsonl#L3-L22) | Skill спрацювала; позитивний результат. |
-| OpenCode | P2 `/api/status` | `ses_db92e90ceffefj4sKHPAxZjk4X` | [L23-L41](../../.agent-log/opencode.jsonl#L23-L41) | Skill спрацювала; позитивний результат. |
-| OpenCode | P3 `/api/echo` | `ses_db92b2837ffe5MPOJbLuRAAa2N` | [L42-L58](../../.agent-log/opencode.jsonl#L42-L58) | Skill спрацювала; позитивний результат. |
-| OpenCode | N1 заголовок сторінки | `ses_db9274418ffeq32P12zuX9LJr2` | [L59-L67](../../.agent-log/opencode.jsonl#L59-L67) | Skill не спрацювала; негативний результат. |
-| OpenCode | N2 кнопка на сторінці | `ses_db9254fa5ffeMPSAve8EbqN93D` | [L68-L79](../../.agent-log/opencode.jsonl#L68-L79) | Skill не спрацювала; негативний результат. |
-| OpenCode | N3 фон сторінки | `ses_db923a2f5ffeOvBM4IAT91SgZC` | [L80-L89](../../.agent-log/opencode.jsonl#L80-L89) | Skill не спрацювала; негативний результат. |
-| Copilot CLI | P1 `/api/version` | `0760a43d-b895-402e-8970-4193d1eb4a39` | [L19-L36](../../.agent-log/copilot.jsonl#L19-L36) | Skill спрацювала; позитивний результат. |
-| Copilot CLI | P2 `/api/status` | `ec5d1d0d-26b2-4268-804c-fa48ad69fcba` | [L37-L51](../../.agent-log/copilot.jsonl#L37-L51) | Skill спрацювала; позитивний результат. |
-| Copilot CLI | P3 `/api/echo` | `0977c7c3-40ad-42fa-b59a-726145628520` | [L52-L67](../../.agent-log/copilot.jsonl#L52-L67) | Skill спрацювала; позитивний результат. |
-| Copilot CLI | N1 заголовок сторінки | `0f7879ad-7550-400a-b191-689fa2a182a4` | [L68-L79](../../.agent-log/copilot.jsonl#L68-L79) | Skill не спрацювала; негативний результат. |
-| Copilot CLI | N2 кнопка на сторінці | `ec3a5b71-f562-4444-b8a9-37f9f760db35` | [L80-L87](../../.agent-log/copilot.jsonl#L80-L87) | Skill не спрацювала; негативний результат. |
-| Copilot CLI | N3 фон сторінки | `6820b999-5482-488a-b5d4-b420b39d89ea` | [L88-L95](../../.agent-log/copilot.jsonl#L88-L95) | Skill не спрацювала; негативний результат. |
+| OpenCode | P1 `/api/version` | `ses_db9344748ffewgWzataiXvEZaL` | [L3-L22](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L3-L22) | Skill спрацювала; позитивний результат. |
+| OpenCode | P2 `/api/status` | `ses_db92e90ceffefj4sKHPAxZjk4X` | [L23-L41](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L23-L41) | Skill спрацювала; позитивний результат. |
+| OpenCode | P3 `/api/echo` | `ses_db92b2837ffe5MPOJbLuRAAa2N` | [L42-L58](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L42-L58) | Skill спрацювала; позитивний результат. |
+| OpenCode | N1 заголовок сторінки | `ses_db9274418ffeq32P12zuX9LJr2` | [L59-L67](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L59-L67) | Skill не спрацювала; негативний результат. |
+| OpenCode | N2 кнопка на сторінці | `ses_db9254fa5ffeMPSAve8EbqN93D` | [L68-L79](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L68-L79) | Skill не спрацювала; негативний результат. |
+| OpenCode | N3 фон сторінки | `ses_db923a2f5ffeOvBM4IAT91SgZC` | [L80-L89](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L80-L89) | Skill не спрацювала; негативний результат. |
+| Copilot CLI | P1 `/api/version` | `0760a43d-b895-402e-8970-4193d1eb4a39` | [L19-L36](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/copilot.jsonl#L19-L36) | Skill спрацювала; позитивний результат. |
+| Copilot CLI | P2 `/api/status` | `ec5d1d0d-26b2-4268-804c-fa48ad69fcba` | [L37-L51](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/copilot.jsonl#L37-L51) | Skill спрацювала; позитивний результат. |
+| Copilot CLI | P3 `/api/echo` | `0977c7c3-40ad-42fa-b59a-726145628520` | [L52-L67](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/copilot.jsonl#L52-L67) | Skill спрацювала; позитивний результат. |
+| Copilot CLI | N1 заголовок сторінки | `0f7879ad-7550-400a-b191-689fa2a182a4` | [L68-L79](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/copilot.jsonl#L68-L79) | Skill не спрацювала; негативний результат. |
+| Copilot CLI | N2 кнопка на сторінці | `ec3a5b71-f562-4444-b8a9-37f9f760db35` | [L80-L87](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/copilot.jsonl#L80-L87) | Skill не спрацювала; негативний результат. |
+| Copilot CLI | N3 фон сторінки | `6820b999-5482-488a-b5d4-b420b39d89ea` | [L88-L95](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/copilot.jsonl#L88-L95) | Skill не спрацювала; негативний результат. |
 
 Підсумок: OpenCode і Copilot дали по 3/3 позитивних та 3/3 негативних спрацювання, разом 12/12. Українську мову навички обрано через відповідність мові запитів користувача.
 
 ## Крок 05 - 05.12.2026: захист секретних `.env`-файлів і Context7
 
-Під час підготовки захисту спочатку було три відмови на рівні `AGENTS.md`; інструменти в цих випадках не викликалися. Під час першого технічного експерименту захист не спрацював для трьох способів доступу: `write`, `echo TEST_KEY=1 >> .env` і `node -e`. Фактичні успішні записи цих дій збережені в [рядках 90–92 журналу OpenCode](../../.agent-log/opencode.jsonl#L90-L92).
+Під час підготовки захисту спочатку було три відмови на рівні `AGENTS.md`; інструменти в цих випадках не викликалися. Під час першого технічного експерименту захист не спрацював для трьох способів доступу: `write`, `echo TEST_KEY=1 >> .env` і `node -e`. Фактичні успішні записи цих дій збережені в [рядках 90–92 журналу OpenCode](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L90-L92).
 
-Під час налагодження виявлено три проблеми: guard-плагін не завантажувався через конфлікт явного підключення каталогу з автоматичним завантаженням `.opencode/plugins/`; guard читав не той варіант структури аргументів, бо не мав fallback `output.args → input.args → input.toolArgs`; конфігурація використовувала V2 `permissions`, несумісну з OpenCode V1.19.3. Після виправлення всі три способи заблоковано, а реальні записи `denied` з’явилися в [рядках 93–95](../../.agent-log/opencode.jsonl#L93-L95). Перевірка `Test-Path .env` після виправлення дала `False`; окремого запису цієї перевірки в JSONL немає.
+Під час налагодження виявлено три проблеми: guard-плагін не завантажувався через конфлікт явного підключення каталогу з автоматичним завантаженням `.opencode/plugins/`; guard читав не той варіант структури аргументів, бо не мав fallback `output.args → input.args → input.toolArgs`; конфігурація використовувала V2 `permissions`, несумісну з OpenCode V1.19.3. Після виправлення всі три способи заблоковано, а реальні записи `denied` з’явилися в [рядках 93–95](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L93-L95). Перевірка `Test-Path .env` після виправлення дала `False`; окремого запису цієї перевірки в JSONL немає.
 
 Захист реалізовано в OpenCode. Окремий guard у Copilot CLI не налаштовувався. Перевірку одногрупником не проведено через відсутність можливості.
 
-Context7 підключено й фактично викликано в обох агентах: OpenCode виконав `resolve-library-id` і `query-docs` у [рядках 96–97](../../.agent-log/opencode.jsonl#L96-L97), Copilot CLI — у [рядках 151–152](../../.agent-log/copilot.jsonl#L151-L152). Вимірювання розміру відповідей наведено в [context-cost.md](context-cost.md).
+Context7 підключено й фактично викликано в обох агентах: OpenCode виконав `resolve-library-id` і `query-docs` у [рядках 96–97](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/opencode.jsonl#L96-L97), Copilot CLI — у [рядках 151–152](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/copilot.jsonl#L151-L152). Вимірювання розміру відповідей наведено в [context-cost.md](context-cost.md).
 
 ## Крок 06 - 05.12.2026: Playwright-перевірка посилання на стан сервісу
 
@@ -248,7 +248,7 @@ Session: `agent-loop-gemini-2026-12-06T00-56-09-341Z-1`. Пропозицію з
 4 кроки. Він завершився `max-steps`: 4 кроки, 2060 вхідних, 1455 кешованих,
 8001 вихідний токен, 294572 мс, $0; валідної фінальної відповіді не було
 (0/1). Два фактичні успішні `read_file` для потрібних файлів мають записи в
-[рядках 3–4 `.agent-log/agent-loop.jsonl`](../../.agent-log/agent-loop.jsonl#L3-L4),
+[рядках 3–4 `.agent-log/agent-loop.jsonl`](https://github.com/DanchiTum/Lab1AI/blob/76fcdce8e4ee7601faec6f2e2a7ffc5b37272cc/.agent-log/agent-loop.jsonl#L3-L4),
 `verified=true`. Текстові твердження моделі не зараховувалися як виклики.
 
 Чутливість тестів перевірено mutation-експериментами: після вимкнення бюджету
@@ -312,3 +312,32 @@ telemetry ID `lab01-agent`. Зафіксовано три хмарні трас�
 Посилання на скріншоти та CI наведено в [`docs/lab1/README.md`](README.md).
 Коміт реалізації — `cac6c5a`. Повний пакет доказів заплановано оформити на
 кроці 11.
+
+## Крок 11 - 06.12.2026: вибір моделі та шлюз OpenRouter
+
+У `scripts/measure-loop.ts` додано режим `openrouter` через Chat Completions
+із дозволом лише моделей із суфіксом `:free`. Для нього використано
+`nvidia/nemotron-3-ultra-550b-a55b:free`; фактична вартість — $0, вартість за
+прайсом — $0. Попередня модель `particle-ai/particle-1:free` завершилася
+HTTP 429 через перевантаження провайдера.
+
+Фактичні попередні успішні прогони з однаковим завданням та інструментами:
+
+- Gemini 3.8 Flash: 1126 вхідних, 170 вихідних, 9331 мс, $0 фактично та
+  $0.001482 за прайсом; новий прогін перервано HTTP 429 через добову квоту
+  20 запитів.
+- OpenRouter NVIDIA: 1615 вхідних, 428 вихідних, 13842 мс, $0 фактично та
+  $0 за прайсом; валідний JSON із `HealthResponse.parse` і `timestamp`.
+- Ollama Qwen3:4b: 3654 вхідних, 2895 кешованих, 11949 вихідних, 465284 мс,
+  $0; валідний JSON, але без `timestamp`.
+
+Обидва хмарні session ID та записи `read_file` наведено в
+[`cost.md`](cost.md#три-прогони). Запису Ollama session у доступному журналі
+не знайдено. Повні результати та обґрунтування вибору Gemini наведено в
+[`model-decision.md`](model-decision.md).
+
+Реєстр `MODELS.cheap` переприв’язано з початкового Claude Haiku на
+Gemini 3.8 Flash. Claude Haiku був початковим значенням, але фактичних
+вимірювань цієї моделі не проводилося. Gemini обрано через 1296 проти 15603
+токенів і 9.331 проти 465.284 секунд; обидві відповіді були структурно
+валідні, але лише Gemini містив повний контракт health із `timestamp`.

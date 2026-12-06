@@ -231,7 +231,7 @@ export const CATALOG = {
  * курсової, — див. `isRetiringBefore` нижче.
  */
 export const MODELS = {
-  cheap: CATALOG['claude-haiku-4-5-20251001'],
+  cheap: CATALOG['gemini-3.8-flash'],
   balanced: CATALOG['claude-sonnet-5'],
   frontier: CATALOG['claude-opus-5'],
   local: CATALOG['ollama-chat'],

@@ -45,13 +45,40 @@ function pick(kind: string): { model: Model; spec: ModelSpec; form: string } {
     if (!key) {
       throw new Error('GEMINI_API_KEY не задано');
     }
-    const spec = CATALOG['gemini-3.8-flash'];
+    const spec = MODELS.cheap;
     return {
       spec,
       form: 'chat-completions',
       model: chatCompletionsModel({
         url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
         model: spec.id,
+        headers: { authorization: `Bearer ${key}` },
+      }),
+    };
+  }
+
+  if (kind === 'openrouter') {
+    const key = process.env.OPENROUTER_API_KEY;
+    const model = process.env.OPENROUTER_MODEL;
+    if (!key) {
+      throw new Error('OPENROUTER_API_KEY не задано');
+    }
+    if (!model || !model.endsWith(':free')) {
+      throw new Error('OPENROUTER_MODEL має бути моделлю із суфіксом :free');
+    }
+    const spec: ModelSpec = {
+      id: model,
+      provider: 'openai',
+      inputPerMTok: 0,
+      outputPerMTok: 0,
+      pricingUrl: 'https://openrouter.ai/models',
+    };
+    return {
+      spec,
+      form: 'chat-completions',
+      model: chatCompletionsModel({
+        url: 'https://openrouter.ai/api/v1/chat/completions',
+        model,
         headers: { authorization: `Bearer ${key}` },
       }),
     };
@@ -79,7 +106,7 @@ function pick(kind: string): { model: Model; spec: ModelSpec; form: string } {
       }),
     };
   }
-  throw new Error(`Невідомий режим «${kind}». Дозволені: ollama-messages, gemini, ollama-chat`);
+  throw new Error(`Невідомий режим «${kind}». Дозволені: ollama-messages, gemini, ollama-chat, openrouter`);
 }
 
 const args = process.argv.slice(2);
